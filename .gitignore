@@ -1,0 +1,68 @@
+# =========================
+# CMake & Build Artifacts
+# =========================
+/build/
+CMakeCache.txt
+CMakeFiles/
+CMakeScripts/
+cmake_install.cmake
+compile_commands.json
+CTestTestfile.cmake
+_deps/
+Makefile
+ninja_log
+.ninja_deps
+.ninja_log
+
+# =========================
+# C++ Compiled Binaries
+# =========================
+*.o
+*.obj
+*.so
+*.dylib
+*.dll
+*.a
+*.lib
+*.exe
+*.out
+*.app
+
+# =========================
+# Project Specific Data
+# =========================
+# Ignore all large Point Cloud datasets to prevent bloat
+/data/*.pcd
+# (Optional) Force Git to track the small sample file
+!/data/sample.pcd
+
+# =========================
+# Python (Scripts)
+# =========================
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# =========================
+# IDEs & Editors (Neovim)
+# =========================
+*.swp
+*.swo
+*~
+Session.vim
+.vscode/
+.idea/
+compile_commands.json
+
+# =========================
+# OS Generated Files
+# =========================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
