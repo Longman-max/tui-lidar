@@ -34,14 +34,10 @@ def read_pcd(filepath):
     return points
 
 def main():
-    # Automatically fallback to sample.pcd if terrain.pcd doesn't exist
     filepath = "data/terrain.pcd"
     if not os.path.exists(filepath):
-        filepath = "data/sample.pcd"
-        if not os.path.exists(filepath):
-            print(f"Error: Neither data/terrain.pcd nor data/sample.pcd was found.")
-            sys.exit(1)
-            
+        print(f"Error: {filepath} was not found.")
+        sys.exit(1)
     print(f"Loading data from {filepath}...")
     points = read_pcd(filepath)
     print(f"Loaded {len(points)} points.")

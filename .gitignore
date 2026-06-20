@@ -66,3 +66,4 @@ compile_commands.json
 .Trashes
 ehthumbs.db
 Thumbs.db
+data/terrain.pcd

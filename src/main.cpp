@@ -49,6 +49,9 @@ int main() {
         return 1;
     }
 
+    // Set close-on-exec so the spawned Rerun viewer doesn't inherit the UDP socket
+    fcntl(sockfd, F_SETFD, FD_CLOEXEC);
+
     int flags = fcntl(sockfd, F_GETFL, 0);
     if (flags == -1) flags = 0;
     fcntl(sockfd, F_SETFL, flags | O_NONBLOCK);
@@ -67,7 +70,7 @@ int main() {
     const auto rec = rerun::RecordingStream("lidar_point_cloud");
     rec.spawn().exit_on_failure();
 
-    const size_t FRAME_SIZE = 50000;
+    const size_t FRAME_SIZE = 640000;
     std::vector<rerun::Position3D> positions;
     std::vector<rerun::Color> colors;
     std::vector<float> z_values;
